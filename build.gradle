@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '3.9.8'
+}
+
+group = 'com.banco'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'net.serenity-bdd:serenity-core:3.9.8'
+    testImplementation 'net.serenity-bdd:serenity-screenplay:3.9.8'
+    testImplementation 'net.serenity-bdd:serenity-screenplay-webdriver:3.9.8'
+    testImplementation 'net.serenity-bdd:serenity-cucumber:3.9.8'
+    testImplementation 'io.cucumber:cucumber-java:7.14.0'
+    testImplementation 'io.cucumber:cucumber-junit:7.14.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.15.0'
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+    testImplementation 'io.github.bonigarcia:webdrivermanager:5.5.3'
+}
+
+test {
+    useJUnit()
+    systemProperty "file.encoding", "UTF-8"
+    systemProperty "webdriver.driver", "chrome"
+    systemProperty "webdriver.autodownload", "true"
+}
+
+serenity {
+    reports = ["single-page-html"]
+}
